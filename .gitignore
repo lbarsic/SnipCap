@@ -6,10 +6,6 @@ Snap_Capture.ini
 SnipCap.ini
 Snapshots/
 
-# Python
-__pycache__/
-*.py[cod]
-
 # OS
 Thumbs.db
 Desktop.ini
