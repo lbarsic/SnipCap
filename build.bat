@@ -28,18 +28,12 @@ echo  Found compiler: %CC%
 echo.
 
 if not exist assets\app.ico (
-    echo  [1/3]  Generating icon...
-    python scripts\generate_icon.py
-    if errorlevel 1 (
-        echo  [ERROR] Icon generation failed. Pillow is required: pip install pillow
-        pause
-        exit /b 1
-    )
-) else (
-    echo  [1/3]  Icon already present.
+    echo  [ERROR] assets\app.ico is missing.
+    pause
+    exit /b 1
 )
 
-echo  [2/3]  Compiling...
+echo  [1/2]  Compiling...
 %CC% -O2 -Wall -DUNICODE -D_UNICODE -DWINVER=0x0501 -D_WIN32_WINNT=0x0501 -c src\main.c -o src\main.o
 if errorlevel 1 goto :fail
 %CC% -O2 -Wall -DUNICODE -D_UNICODE -DWINVER=0x0501 -D_WIN32_WINNT=0x0501 -c src\settings.c -o src\settings.o
@@ -50,7 +44,7 @@ if errorlevel 1 goto :fail
 %WINDRES% -I. -Isrc src\app.rc -O coff -o src\app.res
 if errorlevel 1 goto :fail
 
-echo  [3/3]  Linking...
+echo  [2/2]  Linking...
 %CC% -mwindows -municode -static-libgcc -Wl,--major-os-version,5,--minor-os-version,1 -Wl,--major-subsystem-version,5,--minor-subsystem-version,1 -o SnipCap.exe src\main.o src\settings.o src\capture.o src\app.res -lgdiplus -lole32 -luuid -lshlwapi -lshell32 -lcomdlg32 -lgdi32 -luser32 -lcomctl32 -lwinmm -ladvapi32
 if errorlevel 1 goto :fail
 

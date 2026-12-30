@@ -16,12 +16,9 @@ OBJ = $(SRC:.c=.o)
 RES = src/app.res
 OUT = SnipCap.exe
 
-.PHONY: all clean icon
+.PHONY: all clean
 
 all: $(OUT)
-
-icon:
-	python3 scripts/generate_icon.py
 
 $(RES): src/app.rc src/app.manifest assets/app.ico
 	$(WINDRES) -I. -Isrc src/app.rc -O coff -o $@

@@ -1,0 +1,13 @@
+# Keep GitHub Linguist focused on C sources.
+# Build scripts and helper files stay in the tree but are excluded from language stats.
+
+Makefile linguist-detectable=false
+build.bat linguist-detectable=false
+*.bat linguist-detectable=false
+*.yml linguist-detectable=false
+*.yaml linguist-detectable=false
+*.md linguist-detectable=false
+*.rc linguist-detectable=false
+*.manifest linguist-detectable=false
+.gitignore linguist-detectable=false
+.gitattributes linguist-detectable=false
